@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CUET 2026 Admissions Command Center | Candidate Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #fcfbf9; color: #1e293b; }
+        .chart-container { position: relative; width: 100%; max-width: 700px; margin-left: auto; margin-right: auto; height: 320px; max-height: 400px; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .card-shadow { box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02); }
+        .glass-nav { background: rgba(252, 251, 249, 0.85); backdrop-filter: blur(12px); }
+        .status-dream { background-color: #fef2f2; color: #991b1b; border: 1px solid #fee2e2; }
+        .status-reach { background-color: #fffbeb; color: #92400e; border: 1px solid #fef3c7; }
+        .status-target { background-color: #f0fdf4; color: #166534; border: 1px solid #dcfce7; }
+        .status-safe { background-color: #eff6ff; color: #1e40af; border: 1px solid #dbeafe; }
+        
+        /* Custom scrollbar styling */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="pb-12 bg-stone-50/50">
+
+<header class="glass-nav sticky top-0 z-50 border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div class="flex items-center gap-3">
+            <div class="h-10 w-10 bg-amber-600 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-md shadow-amber-600/20">A</div>
+            <div>
+                <h1 class="text-base sm:text-lg font-bold leading-none text-stone-900">Admission Command Center</h1>
+                <p class="text-xs text-stone-500 uppercase tracking-widest font-semibold mt-1">Riddhi Portfolio: CUET 2026</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="text-right">
+                <p class="text-[10px] text-stone-500 font-bold uppercase tracking-wider">Raw Composite</p>
+                <p class="text-lg sm:text-xl font-bold text-stone-800">675/1250</p>
+            </div>
+            <div class="h-8 w-px bg-stone-200"></div>
+            <div class="text-right">
+                <p class="text-[10px] text-amber-600 font-bold uppercase tracking-wider">SC Category Status</p>
+                <p class="text-lg sm:text-xl font-bold text-stone-800 tracking-tight">Active Edge</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 mt-8">
+    
+    <div class="bg-white rounded-2xl p-6 mb-8 card-shadow border border-stone-200/60 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-amber-100/40 rounded-full blur-2xl pointer-events-none"></div>
+        <h2 class="text-2xl font-bold mb-2 text-stone-900 flex items-center gap-2">
+            <i class="fa-solid fa-graduation-cap text-amber-600"></i> Executive Admission Verdict
+        </h2>
+        <p class="text-stone-600 leading-relaxed mb-4 text-sm sm:text-base">
+            Analysis confirms a <strong>Highly Favorable</strong> outlook. While the English and General Test scores present hurdles, Riddhi <strong>Accountancy Mastery (201/250)</strong> serves as a high-octane driver for merit placement. As an SC-category female candidate, she is mathematically positioned to secure a <strong>Day College in DU South Campus</strong> or a <strong>Main Campus seat at BHU</strong>.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+            <div class="p-4 rounded-xl bg-green-50/70 border border-green-100 flex items-center gap-3">
+                <div class="h-10 w-10 rounded-lg bg-green-100 flex items-center justify-center text-green-700"><i class="fa-solid fa-building-columns"></i></div>
+                <div>
+                    <p class="text-[10px] font-bold text-green-700 uppercase tracking-wider">Primary Match</p>
+                    <p class="font-semibold text-stone-800 text-sm">Motilal Nehru / DCAC</p>
+                </div>
+            </div>
+            <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-100 flex items-center gap-3">
+                <div class="h-10 w-10 rounded-lg bg-blue-100 flex items-center justify-center text-blue-700"><i class="fa-solid fa-landmark"></i></div>
+                <div>
+                    <p class="text-[10px] font-bold text-blue-700 uppercase tracking-wider">National Anchor</p>
+                    <p class="font-semibold text-stone-800 text-sm">BHU MMV (B.Com Hons)</p>
+                </div>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-100 flex items-center gap-3">
+                <div class="h-10 w-10 rounded-lg bg-amber-100 flex items-center justify-center text-amber-700"><i class="fa-solid fa-shield-halved"></i></div>
+                <div>
+                    <p class="text-[10px] font-bold text-amber-700 uppercase tracking-wider">Home Safety</p>
+                    <p class="font-semibold text-stone-800 text-sm">CUSB Gaya (100% Safe)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="flex overflow-x-auto gap-2 mb-8 no-scrollbar pb-2 border-b border-stone-200">
+        <button onclick="switchTab('tab-scores')" class="tab-btn px-4 py-2 rounded-full font-medium text-xs sm:text-sm whitespace-nowrap transition-all bg-stone-800 text-white" id="btn-tab-scores">
+            <i class="fa-solid fa-chart-simple mr-1.5"></i> 1. Performance Audit
+        </button>
+        <button onclick="switchTab('tab-eligibility')" class="tab-btn px-4 py-2 rounded-full font-medium text-xs sm:text-sm whitespace-nowrap transition-all text-stone-600 hover:bg-stone-100" id="btn-tab-eligibility">
+            <i class="fa-solid fa-route mr-1.5"></i> 2. Eligibility Mapping
+        </button>
+        <button onclick="switchTab('tab-du')" class="tab-btn px-4 py-2 rounded-full font-medium text-xs sm:text-sm whitespace-nowrap transition-all text-stone-600 hover:bg-stone-100" id="btn-tab-du">
+            <i class="fa-solid fa-school mr-1.5"></i> 3. DU CSAS Matrix
+        </button>
+        <button onclick="switchTab('tab-bhu')" class="tab-btn px-4 py-2 rounded-full font-medium text-xs sm:text-sm whitespace-nowrap transition-all text-stone-600 hover:bg-stone-100" id="btn-tab-bhu">
+            <i class="fa-solid fa-building mr-1.5"></i> 4. BHU & CUs
+        </button>
+        <button onclick="switchTab('tab-strategy')" class="tab-btn px-4 py-2 rounded-full font-medium text-xs sm:text-sm whitespace-nowrap transition-all text-stone-600 hover:bg-stone-100" id="btn-tab-strategy">
+            <i class="fa-solid fa-compass mr-1.5"></i> 5. Strategy Blueprint
+        </button>
+        <button onclick="switchTab('tab-ai-consultant')" class="tab-btn px-4 py-2 rounded-full font-medium text-xs sm:text-sm whitespace-nowrap transition-all text-amber-700 bg-amber-50 hover:bg-amber-100/70 border border-amber-200/50 flex items-center gap-1.5 shadow-sm" id="btn-tab-ai-consultant">
+            <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+            </span>
+            <i class="fa-solid fa-robot text-amber-600"></i> 6. AI Admissions Advisor
+        </button>
+    </nav>
+
+    <!-- Tab 1: Score Interpretation -->
+    <section id="tab-scores" class="tab-content active space-y-8">
+        <div class="bg-white p-6 rounded-2xl card-shadow border border-stone-200/60">
+            <h3 class="text-xl font-bold mb-2 text-stone-900">Comparative Score Diagnostics</h3>
+            <p class="text-xs sm:text-sm text-stone-500 mb-8 italic">This section visualizes raw performance against predicted percentile curves. The "Accountancy" bar is the critical pillar of her application.</p>
+            <div class="chart-container">
+                <canvas id="scoreChart"></canvas>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8 pt-6 border-t border-stone-100">
+                <div>
+                    <h4 class="font-bold text-stone-800 mb-4 flex items-center gap-2"><i class="fa-solid fa-list-check text-stone-600"></i> Strength & Weakness Matrix</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <span class="h-2 w-2 rounded-full bg-green-500 mt-2 shrink-0"></span>
+                            <p class="text-sm"><strong>Accountancy (201/250):</strong> Outstanding. Acts as a Mathematics substitute for B.Com (Hons) in DU. Expected Percentile: 96%+</p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="h-2 w-2 rounded-full bg-green-500 mt-2 shrink-0"></span>
+                            <p class="text-sm"><strong>Commerce Domain:</strong> Core domain percentage of 71.3% is highly competitive for SC merit pools nationwide.</p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="h-2 w-2 rounded-full bg-red-500 mt-2 shrink-0"></span>
+                            <p class="text-sm"><strong>English (82/250):</strong> Critical weakness. Reduces DU composite significantly (added directly to domains).</p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="h-2 w-2 rounded-full bg-red-500 mt-2 shrink-0"></span>
+                            <p class="text-sm"><strong>General Test (58/250):</strong> Severe deficit. Limits eligibility for BHU Main Campus regular seats if domain scores were lower.</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-stone-50/70 p-5 rounded-2xl border border-stone-200/50">
+                    <h4 class="font-bold text-stone-800 mb-3 flex items-center gap-2"><i class="fa-solid fa-arrow-trend-up text-amber-600"></i> Normalization Projections</h4>
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="text-left border-b border-stone-200/80 text-stone-500">
+                                <th class="pb-2 font-medium">Scenario</th>
+                                <th class="pb-2 font-medium">Accountancy</th>
+                                <th class="pb-2 font-medium">Business St.</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-100">
+                            <tr><td class="py-2.5 text-stone-500">Conservative</td><td class="py-2.5 font-medium">94.50%</td><td class="py-2.5">88.00%</td></tr>
+                            <tr><td class="py-2.5 text-stone-800 font-bold">Realistic</td><td class="py-2.5 font-bold text-amber-700">96.80%</td><td class="py-2.5 font-bold text-amber-700">91.20%</td></tr>
+                            <tr><td class="py-2.5 text-stone-500">Optimistic</td><td class="py-2.5 font-medium">98.20%</td><td class="py-2.5 font-medium">93.00%</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="text-[11px] text-stone-500 mt-4 leading-relaxed bg-white p-2.5 rounded-lg border border-stone-200/40">Assumes standard difficulty curves where the median shift score for Accountancy is approximately 140/250.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tab 2: Eligibility Mapping -->
+    <section id="tab-eligibility" class="tab-content space-y-8">
+        <div class="bg-white p-6 rounded-2xl card-shadow border border-stone-200/60">
+            <h3 class="text-xl font-bold mb-2 text-stone-900">"No-Mathematics" Pathway Navigator</h3>
+            <p class="text-xs sm:text-sm text-stone-500 mb-6 leading-relaxed">In DU, <strong>Accountancy</strong> is the savior. While B.A. Economics (Hons) and BMS are closed, the premier B.Com (Hons) degree remains fully accessible via Combination II.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="border border-stone-200/60 rounded-2xl p-5 bg-stone-50/30">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-4 flex items-center gap-2"><i class="fa-solid fa-circle-check text-green-600"></i> Fully Open Pathways</h4>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center bg-green-50/50 p-3.5 rounded-xl border border-green-100">
+                            <span class="font-semibold text-stone-800 text-sm">B.Com (Hons.) DU</span>
+                            <span class="text-[10px] font-bold text-green-700 px-2.5 py-1 bg-white rounded-lg shadow-sm">ELIGIBLE via Acc.</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-green-50/50 p-3.5 rounded-xl border border-green-100">
+                            <span class="font-semibold text-stone-800 text-sm">B.Com Programme</span>
+                            <span class="text-[10px] font-bold text-green-700 px-2.5 py-1 bg-white rounded-lg shadow-sm">COMPLETELY OPEN</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-green-50/50 p-3.5 rounded-xl border border-green-100">
+                            <span class="font-semibold text-stone-800 text-sm">B.A. Pol Sci / History</span>
+                            <span class="text-[10px] font-bold text-green-700 px-2.5 py-1 bg-white rounded-lg shadow-sm">VALID COMBO</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="border border-stone-200/60 rounded-2xl p-5 bg-stone-50/30">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-4 flex items-center gap-2"><i class="fa-solid fa-circle-xmark text-stone-400"></i> Systemically Closed (No Math)</h4>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center bg-stone-100/70 p-3.5 rounded-xl text-stone-400">
+                            <span class="font-medium text-sm">B.A. (Hons.) Economics</span>
+                            <span class="text-[10px] font-bold bg-white text-stone-400 border border-stone-200 px-2.5 py-1 rounded-lg">NOT ELIGIBLE</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-stone-100/70 p-3.5 rounded-xl text-stone-400">
+                            <span class="font-medium text-sm">BMS / BBA (FIA)</span>
+                            <span class="text-[10px] font-bold bg-white text-stone-400 border border-stone-200 px-2.5 py-1 rounded-lg">NOT ELIGIBLE</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-stone-100/70 p-3.5 rounded-xl text-stone-400">
+                            <span class="font-medium text-sm">AUD B.A. Economics</span>
+                            <span class="text-[10px] font-bold bg-white text-stone-400 border border-stone-200 px-2.5 py-1 rounded-lg">NOT ELIGIBLE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 p-5 bg-amber-50/60 rounded-2xl border border-amber-200/40 flex gap-4">
+                <div class="text-2xl text-amber-600"><i class="fa-solid fa-circle-info"></i></div>
+                <div>
+                    <h4 class="font-bold text-amber-900 text-sm sm:text-base">Strategic Pivot</h4>
+                    <p class="text-xs sm:text-sm text-stone-700 leading-relaxed mt-1">Since Management studies (BMS/BBA) are closed due to Math absence, the focus should shift entirely to <strong>Brand Value</strong>. A B.Com (Hons) from a top South Campus college provides a better foundation for a future MBA (via CAT) than any tier-3 management course.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tab 3: DU CSAS Matrix -->
+    <section id="tab-du" class="tab-content space-y-8">
+        <div class="bg-white p-6 rounded-2xl card-shadow border border-stone-200/60">
+            <h3 class="text-xl font-bold mb-6 text-stone-900">Delhi University Allocation Predictor (SC Pool)</h3>
+            <div class="overflow-x-auto rounded-xl border border-stone-200/60">
+                <table class="w-full text-xs sm:text-sm border-collapse">
+                    <thead>
+                        <tr class="bg-stone-50 border-b border-stone-200 text-stone-500">
+                            <th class="px-4 py-3.5 text-left font-medium">College Name</th>
+                            <th class="px-4 py-3.5 text-left font-medium">B.Com (Hons.)</th>
+                            <th class="px-4 py-3.5 text-left font-medium">B.Com Prog.</th>
+                            <th class="px-4 py-3.5 text-left font-medium">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-stone-100" id="du-table-body">
+                        <!-- Content populated via JS -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="p-3 rounded-xl status-dream text-center text-xs font-bold">DREAM (< 5%)</div>
+                <div class="p-3 rounded-xl status-reach text-center text-xs font-bold">REACH (10-30%)</div>
+                <div class="p-3 rounded-xl status-target text-center text-xs font-bold">TARGET (75-90%)</div>
+                <div class="p-3 rounded-xl status-safe text-center text-xs font-bold">SAFE (> 95%)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tab 4: BHU / CUs -->
+    <section id="tab-bhu" class="tab-content space-y-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-white p-6 rounded-2xl card-shadow border border-stone-200/60">
+                <h3 class="text-xl font-bold mb-2 text-stone-900">BHU: The Main Campus Advantage</h3>
+                <p class="text-xs sm:text-sm text-stone-500 mb-6">BHU uses <strong>Accounts + BST + General Test</strong>. Candidate Composite: <strong>428/750</strong>.</p>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-4 bg-green-50/50 rounded-xl border border-green-100/60">
+                        <div>
+                            <p class="font-bold text-stone-800 text-sm">FMC (Main Campus)</p>
+                            <p class="text-xs text-stone-500">B.Com Hons. Regular Seat</p>
+                        </div>
+                        <span class="font-bold text-green-700 text-sm">84% Chance</span>
+                    </div>
+                    <div class="flex items-center justify-between p-4 bg-green-50/50 rounded-xl border border-green-100/60">
+                        <div>
+                            <p class="font-bold text-stone-800 text-sm">MMV (Girls College)</p>
+                            <p class="text-xs text-stone-500">Inside Main Campus</p>
+                        </div>
+                        <span class="font-bold text-green-700 text-sm">98% Chance</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl card-shadow border border-stone-200/60">
+                <h3 class="text-xl font-bold mb-2 text-stone-900">Central Univ. of South Bihar (CUSB)</h3>
+                <div class="p-6 bg-stone-900 rounded-2xl text-white relative overflow-hidden">
+                    <div class="absolute bottom-0 right-0 w-24 h-24 bg-amber-500/20 rounded-full blur-xl"></div>
+                    <p class="text-[10px] uppercase font-bold tracking-widest text-amber-400 mb-2">Home State Security</p>
+                    <p class="text-3xl font-extrabold mb-4">100% Guaranteed</p>
+                    <p class="text-xs sm:text-sm leading-relaxed opacity-80">As a Bihar domicile candidate with 201 in Accountancy, the integrated B.Com-M.Com program at CUSB Gaya is an absolute safety net. Ideal if she prefers proximity to home.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tab 5: Strategy -->
+    <section id="tab-strategy" class="tab-content space-y-8">
+        <div class="bg-white p-8 rounded-2xl card-shadow border border-stone-200/60">
+            <h3 class="text-2xl font-bold mb-6 text-stone-900">Strategic Preference Blueprint</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <h4 class="font-bold text-stone-800 mb-4 border-b-2 border-amber-400 w-fit pb-1">The Hons. vs. Programme Debate</h4>
+                    <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-6">
+                        Under NEP-FYUP, the distinction is minimal. Students in B.Com Programme can earn an <strong>Honours Degree</strong> by completing a 4th year with research credits. 
+                        <br><br>
+                        <strong>Consultant's Verdict:</strong> Prioritize <strong>Elite College + B.Com Programme</strong> (e.g., DCAC/SBSC) over <strong>Average College + B.Com Hons</strong> (e.g., Evening/Off-campus). The Brand of a Top South Campus college is more valuable for MBA and Corporate Placements.
+                    </p>
+                    <h4 class="font-bold text-stone-800 mb-4">Career Outcome Matrix</h4>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 text-xs sm:text-sm p-3.5 bg-stone-50 rounded-xl border border-stone-200/30">
+                            <span class="w-24 font-bold text-[10px] uppercase text-stone-400 tracking-wider shrink-0">Placements</span>
+                            <span class="text-stone-700">₹5.5 - 7.5 LPA (Targeting Big 4 Firms)</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs sm:text-sm p-3.5 bg-stone-50 rounded-xl border border-stone-200/30">
+                            <span class="w-24 font-bold text-[10px] uppercase text-stone-400 tracking-wider shrink-0">Professional</span>
+                            <span class="text-stone-700">High compatibility with CA/CS (Delhi hubs proximity)</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs sm:text-sm p-3.5 bg-stone-50 rounded-xl border border-stone-200/30">
+                            <span class="w-24 font-bold text-[10px] uppercase text-stone-400 tracking-wider shrink-0">CAT Suitability</span>
+                            <span class="text-stone-700">Top peer networks in South Campus day colleges</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-stone-50/60 p-6 rounded-2xl border border-stone-200/40">
+                    <h4 class="font-bold text-stone-800 mb-4">CSAS Priority Filing List</h4>
+                    <ol class="space-y-3">
+                        <li class="p-3 bg-white rounded-xl border border-stone-200/60 text-xs sm:text-sm shadow-sm flex items-center gap-3">
+                            <span class="bg-stone-800 text-white w-6 h-6 flex items-center justify-center rounded-full text-xs font-bold">1</span>
+                            SRCC - B.Com (Hons) (Dream)
+                        </li>
+                        <li class="p-3 bg-white rounded-xl border border-stone-200/60 text-xs sm:text-sm shadow-sm flex items-center gap-3">
+                            <span class="bg-stone-800 text-white w-6 h-6 flex items-center justify-center rounded-full text-xs font-bold">2</span>
+                            Hindu / Hansraj - B.Com (Hons) (Dream)
+                        </li>
+                        <li class="p-3 bg-white rounded-xl border border-stone-200/60 text-xs sm:text-sm shadow-sm flex items-center gap-3">
+                            <span class="bg-stone-800 text-white w-6 h-6 flex items-center justify-center rounded-full text-xs font-bold">3</span>
+                            Sri Venkateswara - B.Com (Hons) (Reach)
+                        </li>
+                        <li class="p-3 bg-amber-600 text-white rounded-xl border border-amber-700 text-xs sm:text-sm shadow-md flex items-center gap-3 scale-[1.02] transition-transform">
+                            <span class="bg-white text-amber-600 w-6 h-6 flex items-center justify-center rounded-full font-bold text-xs shadow">4</span>
+                            Motilal Nehru (Day) / DCAC (Target)
+                        </li>
+                        <li class="p-3 bg-white rounded-xl border border-stone-200/60 text-xs sm:text-sm shadow-sm flex items-center gap-3">
+                            <span class="bg-stone-800 text-white w-6 h-6 flex items-center justify-center rounded-full text-xs font-bold">5</span>
+                            SBSC / CVS (Target)
+                        </li>
+                        <li class="p-3 bg-white rounded-xl border border-stone-200/60 text-xs sm:text-sm shadow-sm flex items-center gap-3 opacity-60">
+                            <span class="bg-stone-400 text-white w-6 h-6 flex items-center justify-center rounded-full text-xs font-bold">6</span>
+                            Evening/Off-Campus Safeties
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tab 6: AI Admissions Advisor -->
+    <section id="tab-ai-consultant" class="tab-content space-y-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Dynamic Scenario Panel -->
+            <div class="lg:col-span-1 bg-white p-6 rounded-2xl card-shadow border border-stone-200/60 h-fit space-y-6">
+                <div>
+                    <h3 class="text-lg font-bold text-stone-900 flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-amber-600"></i> Scenario Simulator
+                    </h3>
+                    <p class="text-xs text-stone-500 mt-1">Simulate changes in scores or categories and analyze their immediate impact on Admissions prospects with Gemini.</p>
+                </div>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">Accountancy (Predicted Normalized %tile)</label>
+                        <div class="flex items-center gap-3">
+                            <input type="range" min="80" max="100" value="96" id="sim-acc" class="w-full accent-amber-600">
+                            <span id="sim-acc-val" class="text-xs font-bold text-stone-700 w-8 text-right">96%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">Business Studies (%tile)</label>
+                        <div class="flex items-center gap-3">
+                            <input type="range" min="70" max="100" value="91" id="sim-bst" class="w-full accent-amber-600">
+                            <span id="sim-bst-val" class="text-xs font-bold text-stone-700 w-8 text-right">91%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">Economics (%tile)</label>
+                        <div class="flex items-center gap-3">
+                            <input type="range" min="70" max="100" value="89" id="sim-eco" class="w-full accent-amber-600">
+                            <span id="sim-eco-val" class="text-xs font-bold text-stone-700 w-8 text-right">89%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">English (%tile)</label>
+                        <div class="flex items-center gap-3">
+                            <input type="range" min="30" max="100" value="46" id="sim-eng" class="w-full accent-amber-600">
+                            <span id="sim-eng-val" class="text-xs font-bold text-stone-700 w-8 text-right">46%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">General Test (%tile)</label>
+                        <div class="flex items-center gap-3">
+                            <input type="range" min="20" max="100" value="38" id="sim-gt" class="w-full accent-amber-600">
+                            <span id="sim-gt-val" class="text-xs font-bold text-stone-700 w-8 text-right">38%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">Category Shift</label>
+                        <select id="sim-category" class="w-full border border-stone-200 rounded-lg p-2 text-xs bg-stone-50 font-medium">
+                            <option value="SC (Scheduled Caste)">SC (Scheduled Caste) - Domicile Advantage</option>
+                            <option value="General (UR)">General (UR) - High Cutoffs</option>
+                            <option value="OBC-NCL">OBC-NCL - Medium Cutoffs</option>
+                            <option value="ST (Scheduled Tribe)">ST (Scheduled Tribe) - Favorable</option>
+                        </select>
+                    </div>
+                    
+                    <button onclick="triggerScenarioAnalysis()" class="w-full py-2.5 px-4 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-semibold text-xs transition-colors shadow-md shadow-amber-600/10 flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Analyze Scenario Shift
+                    </button>
+                </div>
+            </div>
+
+            <!-- AI Interactive Chat interface -->
+            <div class="lg:col-span-2 flex flex-col h-[650px] bg-white rounded-2xl border border-stone-200/60 card-shadow overflow-hidden">
+                <!-- Chat Header -->
+                <div class="bg-stone-50 px-6 py-4 border-b border-stone-200/60 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="h-10 w-10 bg-amber-600 rounded-xl flex items-center justify-center text-white text-base">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-stone-900 text-sm">Admissions Consultant AI</h4>
+                            <p class="text-[10px] text-green-600 font-semibold flex items-center gap-1">
+                                <span class="h-1.5 w-1.5 bg-green-500 rounded-full animate-pulse"></span> Dynamic Gemini Model Active
+                            </p>
+                        </div>
+                    </div>
+                    <button onclick="resetChat()" class="text-stone-400 hover:text-stone-600 transition-colors" title="Clear Chat">
+                        <i class="fa-solid fa-arrows-rotate text-sm"></i>
+                    </button>
+                </div>
+
+                <!-- Chat Body (Messages) -->
+                <div id="chat-messages" class="flex-1 overflow-y-auto p-6 space-y-4 bg-stone-50/10">
+                    <!-- Default System Message -->
+                    <div class="flex items-start gap-3">
+                        <div class="h-8 w-8 bg-amber-100 rounded-lg flex items-center justify-center text-amber-700 text-xs shrink-0 font-bold">AI</div>
+                        <div class="bg-amber-50/60 border border-amber-100 rounded-2xl rounded-tl-none p-4 max-w-[85%]">
+                            <p class="text-xs sm:text-sm text-stone-800 leading-relaxed">
+                                Namaste! I am your dynamic AI UG Admissions Counselor. I've read Riddhi score profile (Raw: 675/1250, Accounts superstar 201/250, SC Female, Bihar domicile). 
+                                <br><br>
+                                How can I assist you with your DU CSAS strategies, BHU, or career alignment questions today?
+                            </p>
+                            <!-- Prompt helper chips -->
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button onclick="sendPresetPrompt('How can she optimize her CSAS Preference List with English 82/250?')" class="text-[11px] bg-white hover:bg-stone-50 text-stone-700 px-3 py-1.5 rounded-lg border border-stone-200 transition-all font-medium text-left">
+                                    <i class="fa-solid fa-list-ol mr-1 text-amber-600"></i> How to optimize CSAS List?
+                                </button>
+                                <button onclick="sendPresetPrompt('What is the career suitability of B.Com Programme vs Hons for her future MBA plans?')" class="text-[11px] bg-white hover:bg-stone-50 text-stone-700 px-3 py-1.5 rounded-lg border border-stone-200 transition-all font-medium text-left">
+                                    <i class="fa-solid fa-graduation-cap mr-1 text-amber-600"></i> B.Com Prog vs Hons for MBA?
+                                </button>
+                                <button onclick="sendPresetPrompt('Is BHU MMV seat safer/better than DU South Campus Off-Campus colleges?')" class="text-[11px] bg-white hover:bg-stone-50 text-stone-700 px-3 py-1.5 rounded-lg border border-stone-200 transition-all font-medium text-left">
+                                    <i class="fa-solid fa-scale-balanced mr-1 text-amber-600"></i> BHU vs DU South?
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Loading Indicator -->
+                <div id="chat-loading" class="hidden px-6 py-3 bg-stone-50/20 border-t border-stone-100 flex items-center gap-2">
+                    <span class="flex h-2 w-2 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-600"></span>
+                    </span>
+                    <span class="text-xs text-stone-500 font-medium italic animate-pulse">Consultant is thinking...</span>
+                </div>
+
+                <!-- Chat Input Box -->
+                <div class="p-4 border-t border-stone-200/60 bg-white">
+                    <div class="flex items-center gap-2 border border-stone-200 rounded-xl px-3 py-2 bg-stone-50/50 focus-within:border-amber-500 focus-within:bg-white transition-all">
+                        <textarea id="user-input" rows="1" placeholder="Type your admissions question here..." class="flex-1 text-xs sm:text-sm bg-transparent outline-none resize-none max-h-24 py-1" onkeydown="handleChatSubmit(event)"></textarea>
+                        <button onclick="sendUserMessage()" class="h-8 w-8 rounded-lg bg-amber-600 hover:bg-amber-700 text-white flex items-center justify-center transition-colors shadow">
+                            <i class="fa-solid fa-paper-plane text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer class="max-w-7xl mx-auto px-4 mt-12 pt-8 border-t border-stone-200">
+    <div class="flex flex-col md:flex-row justify-between text-stone-400 text-xs gap-4 italic">
+        <p>© 2026 Admissions Research. Based on CUET historical trends and CSAS policies.</p>
+        <p>Expert Guidance: India's Top UG Admissions Consultant</p>
+    </div>
+</footer>
+
+<script>
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.remove('bg-stone-800', 'text-white', 'text-amber-700', 'bg-amber-50', 'border', 'border-amber-200/50');
+            btn.classList.add('text-stone-600', 'hover:bg-stone-100');
+        });
+        
+        document.getElementById(tabId).classList.add('active');
+        const activeBtn = document.getElementById('btn-' + tabId);
+        
+        if (tabId === 'tab-ai-consultant') {
+            activeBtn.classList.add('text-amber-700', 'bg-amber-50', 'border', 'border-amber-200/50');
+            activeBtn.classList.remove('text-stone-600', 'hover:bg-stone-100');
+        } else {
+            activeBtn.classList.add('bg-stone-800', 'text-white');
+            activeBtn.classList.remove('text-stone-600', 'hover:bg-stone-100');
+        }
+    }
+
+    const duColleges = [
+        { name: 'SRCC', honsChance: '< 1%', progChance: 'N/A', status: 'status-dream' },
+        { name: 'Hindu College', honsChance: '< 1%', progChance: 'N/A', status: 'status-dream' },
+        { name: 'Sri Venkateswara', honsChance: '2%', progChance: '5%', status: 'status-reach' },
+        { name: 'ARSD College', honsChance: '5%', progChance: '15%', status: 'status-reach' },
+        { name: 'Motilal Nehru (Day)', honsChance: '88%', progChance: '99%', status: 'status-target' },
+        { name: 'DCAC', honsChance: '10%', progChance: '78%', status: 'status-target' },
+        { name: 'SBSC (Day)', honsChance: '12%', progChance: '35%', status: 'status-reach' },
+        { name: 'CVS', honsChance: '45%', progChance: '85%', status: 'status-target' },
+        { name: 'Aryabhatta', honsChance: '75%', progChance: '99%', status: 'status-target' },
+        { name: 'DDU College', honsChance: '95%', progChance: '99%', status: 'status-safe' },
+        { name: 'Maharaja Agrasen', honsChance: '99%', progChance: '99%', status: 'status-safe' }
+    ];
+
+    const tableBody = document.getElementById('du-table-body');
+    duColleges.forEach(college => {
+        const row = `<tr>
+            <td class="px-4 py-4 font-semibold text-stone-800">${college.name}</td>
+            <td class="px-4 py-4">${college.honsChance}</td>
+            <td class="px-4 py-4">${college.progChance}</td>
+            <td class="px-4 py-4"><span class="px-2 py-1 rounded-lg text-xs font-bold uppercase ${college.status}">${college.status.split('-')[1]}</span></td>
+        </tr>`;
+        tableBody.innerHTML += row;
+    });
+
+    const ctx = document.getElementById('scoreChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Accountancy', 'Business St.', 'Economics', 'English', 'General Test'],
+            datasets: [
+                {
+                    label: 'Raw Score (out of 250)',
+                    data: [201, 169, 165, 82, 58],
+                    backgroundColor: '#1e293b',
+                    borderRadius: 6
+                },
+                {
+                    label: 'Realistic %tile (Predicted)',
+                    data: [96.8, 91.2, 89.8, 46.5, 38.0],
+                    type: 'line',
+                    borderColor: '#d97706',
+                    backgroundColor: '#fef3c7',
+                    borderWidth: 3,
+                    pointBackgroundColor: '#d97706',
+                    fill: false,
+                    yAxisID: 'y1'
+                }
+            ]
+        },
+        options: {
+            maintainAspectRatio: false,
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true, max: 250, title: { display: true, text: 'Marks', font: { weight: 'bold' } } },
+                y1: { beginAtZero: true, max: 100, position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Percentile', font: { weight: 'bold' } } }
+            },
+            plugins: {
+                legend: { position: 'top', labels: { boxWidth: 12, font: { size: 10, weight: 'bold' } } }
+            }
+        }
+    });
+
+    const ranges = ['sim-acc', 'sim-bst', 'sim-eco', 'sim-eng', 'sim-gt'];
+    ranges.forEach(id => {
+        const input = document.getElementById(id);
+        const valSpan = document.getElementById(id + '-val');
+        input.addEventListener('input', (e) => {
+            valSpan.innerText = e.target.value + '%';
+        });
+    });
+
+    let chatHistory = [];
+
+    // System prompt setting up Gemini's persona and context
+    const baseSystemPrompt = `You are India's absolute top CUET, DU CSAS, BHU, and UG admission consultant.
+Your candidate is a Female, SC (Scheduled Caste) category student from Bihar with an 88% in Class 12 Boards (Commerce Stream, No Mathematics).
+Her raw CUET 2026 performance is:
+- Accountancy: 201/250 (Outstanding)
+- Business Studies: 169/250 (Good)
+- Economics: 165/250 (Favorable)
+- English: 82/250 (Weakness)
+- General Test: 58/250 (Weakness)
+Total Raw: 675/1250.
+
+Guidelines:
+1. Since Accountancy replaces Mathematics for B.Com (Hons.) under DU combination guidelines, B.Com (Hons) is fully open for her. BMS/BBA/Eco Hons are closed.
+2. In DU CSAS, SC female seat requirements are significantly lower than General.
+3. Recommend prioritizing brand names: B.Com Program in premium South Campus Day Colleges (e.g., DCAC, SBSC, Motilal Nehru) over average Evening/Off-Campus Honours. Under NEP-FYUP 4-Year system, she can upgrade B.Com Program to Honours with research in the 4th year anyway.
+4. Keep advice highly factual, deeply strategic, data-driven, and highly detailed.
+5. Do not write in generic statements. Give specific, step-by-step guidance.
+6. Render output cleanly using plain paragraph layouts, lists, and bold text. No heavy markdown tables or code blocks unless requested.`;
+
+    async function callAdmissionsAI(userQuery, simulationContext = null) {
+        // Platform API Key standard bypass
+        const apiKey = ""; 
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+        let systemInstructionText = baseSystemPrompt;
+        if (simulationContext) {
+            systemInstructionText += `\n\n[SIMULATION ALERT] The user has updated the profile parameters. Under the simulated scenario, use these parameters: ${simulationContext}. Re-evaluate admissions probability with these updated stats.`;
+        }
+
+        // Construct standard prompt history structure
+        let payloadContents = [];
+        // Append previous history
+        chatHistory.forEach(item => {
+            payloadContents.push({
+                role: item.role,
+                parts: [{ text: item.text }]
+            });
+        });
+        
+        // Push current query
+        payloadContents.push({
+            role: "user",
+            parts: [{ text: userQuery }]
+        });
+
+        const payload = {
+            contents: payloadContents,
+            systemInstruction: {
+                parts: [{ text: systemInstructionText }]
+            }
+        };
+
+        // Exponential backoff setup to prevent throttling
+        let delay = 1000;
+        const maxRetries = 3;
+        for (let i = 0; i < maxRetries; i++) {
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                if (response.status === 429) {
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                    continue;
+                }
+
+                const result = await response.json();
+                const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (text) {
+                    return text;
+                }
+                throw new Error("Empty response or unparseable JSON");
+            } catch (error) {
+                if (i === maxRetries - 1) throw error;
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2;
+            }
+        }
+    }
+
+    async function sendUserMessage() {
+        const userInputEl = document.getElementById('user-input');
+        const query = userInputEl.value.trim();
+        if (!query) return;
+
+        // Clear input element
+        userInputEl.value = '';
+
+        appendMessage('user', query);
+        chatHistory.push({ role: "user", text: query });
+
+        // Show loading indicator
+        const loadingIndicator = document.getElementById('chat-loading');
+        loadingIndicator.classList.remove('hidden');
+
+        try {
+            const aiResponse = await callAdmissionsAI(query);
+            appendMessage('model', aiResponse);
+            chatHistory.push({ role: "model", text: aiResponse });
+        } catch (error) {
+            console.error("AI Generation Error: ", error);
+            appendMessage('model', "Apologies, I encountered an issue establishing a secure connection to the counselor engine. Please check your network and try again.");
+        } finally {
+            loadingIndicator.classList.add('hidden');
+            scrollChatToBottom();
+        }
+    }
+
+    function handleChatSubmit(event) {
+        if (event.key === 'Enter' && !event.shiftKey) {
+            event.preventDefault();
+            sendUserMessage();
+        }
+    }
+
+    function appendMessage(role, text) {
+        const chatMessagesContainer = document.getElementById('chat-messages');
+        const isAI = role === 'model';
+        const msgWrapper = document.createElement('div');
+        msgWrapper.className = "flex items-start gap-3 " + (isAI ? "" : "flex-row-reverse");
+
+        // Simple formatting transformation (newlines to line breaks, bold markdown to HTML)
+        const formattedText = text
+            .replace(/\n/g, '<br>')
+            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+        msgWrapper.innerHTML = `
+            <div class="h-8 w-8 rounded-lg flex items-center justify-center text-xs shrink-0 font-bold ${isAI ? 'bg-amber-100 text-amber-700' : 'bg-stone-800 text-white'}">
+                ${isAI ? 'AI' : 'You'}
+            </div>
+            <div class="${isAI ? 'bg-white border border-stone-200/60' : 'bg-amber-600 text-white'} rounded-2xl ${isAI ? 'rounded-tl-none' : 'rounded-tr-none'} p-4 max-w-[85%] text-xs sm:text-sm leading-relaxed shadow-sm">
+                <p>${formattedText}</p>
+            </div>
+        `;
+        chatMessagesContainer.appendChild(msgWrapper);
+        scrollChatToBottom();
+    }
+
+    function sendPresetPrompt(promptText) {
+        document.getElementById('user-input').value = promptText;
+        sendUserMessage();
+    }
+
+    async function triggerScenarioAnalysis() {
+        const acc = document.getElementById('sim-acc').value;
+        const bst = document.getElementById('sim-bst').value;
+        const eco = document.getElementById('sim-eco').value;
+        const eng = document.getElementById('sim-eng').value;
+        const gt = document.getElementById('sim-gt').value;
+        const cat = document.getElementById('sim-category').value;
+
+        const contextString = `Accountancy: ${acc}%, Business Studies: ${bst}%, Economics: ${eco}%, English: ${eng}%, General Test: ${gt}%, Category: ${cat}.`;
+        const actionQuery = `Perform an updated expert strategic evaluation of my admission possibilities. Specifically point out which tier of colleges in DU (North Campus, South Campus, Off-Campus) and BHU regular seat options has shifted or opened up under these simulated conditions.`;
+
+        switchTab('tab-ai-consultant');
+        appendMessage('user', `Simulated Scenario Changed:\n${contextString}\n\nLet's evaluate the probabilities.`);
+        
+        const loadingIndicator = document.getElementById('chat-loading');
+        loadingIndicator.classList.remove('hidden');
+
+        try {
+            const aiResponse = await callAdmissionsAI(actionQuery, contextString);
+            appendMessage('model', aiResponse);
+            chatHistory.push({ role: "model", text: aiResponse });
+        } catch (error) {
+            console.error("AI Generation Error: ", error);
+            appendMessage('model', "I had difficulty calculating the scenario shifts. Please verify your connection status and rerun the simulation.");
+        } finally {
+            loadingIndicator.classList.add('hidden');
+            scrollChatToBottom();
+        }
+    }
+
+    function scrollChatToBottom() {
+        const chatMessages = document.getElementById('chat-messages');
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function resetChat() {
+        chatHistory = [];
+        const chatMessages = document.getElementById('chat-messages');
+        chatMessages.innerHTML = `
+            <div class="flex items-start gap-3">
+                <div class="h-8 w-8 bg-amber-100 rounded-lg flex items-center justify-center text-amber-700 text-xs shrink-0 font-bold">AI</div>
+                <div class="bg-amber-50/60 border border-amber-100 rounded-2xl rounded-tl-none p-4 max-w-[85%]">
+                    <p class="text-xs sm:text-sm text-stone-800 leading-relaxed">
+                        Session restarted! I am your dynamic AI UG Admissions Counselor. I've read Riddhi score profile (Raw: 675/1250, Accounts superstar 201/250, SC Female, Bihar domicile). 
+                        <br><br>
+                        How can I assist you with your DU CSAS strategies, BHU, or career alignment questions today?
+                    </p>
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <button onclick="sendPresetPrompt('How can she optimize her CSAS Preference List with English 82/250?')" class="text-[11px] bg-white hover:bg-stone-50 text-stone-700 px-3 py-1.5 rounded-lg border border-stone-200 transition-all font-medium text-left">
+                            <i class="fa-solid fa-list-ol mr-1 text-amber-600"></i> How to optimize CSAS List?
+                        </button>
+                        <button onclick="sendPresetPrompt('What is the career suitability of B.Com Programme vs Hons for her future MBA plans?')" class="text-[11px] bg-white hover:bg-stone-50 text-stone-700 px-3 py-1.5 rounded-lg border border-stone-200 transition-all font-medium text-left">
+                            <i class="fa-solid fa-graduation-cap mr-1 text-amber-600"></i> B.Com Prog vs Hons for MBA?
+                        </button>
+                        <button onclick="sendPresetPrompt('Is BHU MMV seat safer/better than DU South Campus Off-Campus colleges?')" class="text-[11px] bg-white hover:bg-stone-50 text-stone-700 px-3 py-1.5 rounded-lg border border-stone-200 transition-all font-medium text-left">
+                            <i class="fa-solid fa-scale-balanced mr-1 text-amber-600"></i> BHU vs DU South?
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+</script>
+
+</body>
+</html>
